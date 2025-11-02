@@ -5,11 +5,11 @@ import { useState, useTransition, type ReactNode } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { KhoiruUmmahLogo } from '@/components/khoiru-ummah-logo';
-import { ContextUploader } from '@/components/context-uploader';
 import { ChatInterface } from '@/components/chat-interface';
 import { sendMessage } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { schoolContext } from '@/app/school-context';
 
 export type Message = {
   id: string;
@@ -17,24 +17,19 @@ export type Message = {
   content: ReactNode;
 };
 
+const initialMessages: Message[] = [
+    {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        content: 'Assalamualaikum, selamat datang di Asisten Virtual Khoiru Ummah. Ada yang bisa saya bantu terkait informasi sekolah atau konsultasi?'
+    }
+]
+
 export function VirtualAssistantPage() {
-  const [context, setContext] = useState<string | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [activeTab, setActiveTab] = useState<'info' | 'consultation'>('info');
   const [isResponding, startTransition] = useTransition();
   const { toast } = useToast();
-
-  const handleContextReady = (newContext: string) => {
-    setContext(newContext);
-    setMessages([
-      {
-        id: crypto.randomUUID(),
-        role: 'assistant',
-        content:
-          'Context loaded successfully. I am ready to answer your questions. How can I assist you today?',
-      },
-    ]);
-  };
 
   const handleSendMessage = async (question: string) => {
     const userMessage: Message = {
@@ -52,16 +47,7 @@ export function VirtualAssistantPage() {
     setMessages((prev) => [...prev, userMessage, assistantMessagePlaceholder]);
 
     startTransition(async () => {
-      if (!context) {
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: 'Context is not loaded.',
-        });
-        return;
-      }
-      
-      const result = await sendMessage({ question, context, mode: activeTab });
+      const result = await sendMessage({ question, context: schoolContext, mode: activeTab });
 
       if (result.success) {
         setMessages((prev) =>
@@ -99,17 +85,17 @@ export function VirtualAssistantPage() {
             Khoiru Ummah Virtual Assistant
           </CardTitle>
           <CardDescription>
-            Your AI-powered guide for school information and consultation.
+            Panduan dan pusat informasi sekolah berbasis AI untuk Anda.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {context === null ? (
-            <ContextUploader onContextReady={handleContextReady} />
-          ) : (
-            <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'info' | 'consultation')} className="w-full">
+            <Tabs value={activeTab} onValueChange={(value) => {
+                setActiveTab(value as 'info' | 'consultation');
+                setMessages(initialMessages);
+            }} className="w-full">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="info">General Information</TabsTrigger>
-                <TabsTrigger value="consultation">Teacher Consultation</TabsTrigger>
+                <TabsTrigger value="info">Informasi Umum</TabsTrigger>
+                <TabsTrigger value="consultation">Konsultasi Guru</TabsTrigger>
               </TabsList>
               <TabsContent value="info">
                 <ChatInterface
@@ -126,7 +112,6 @@ export function VirtualAssistantPage() {
                 />
               </TabsContent>
             </Tabs>
-          )}
         </CardContent>
       </Card>
        <footer className="mt-4 text-center text-sm text-muted-foreground">

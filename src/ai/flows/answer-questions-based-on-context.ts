@@ -36,8 +36,8 @@ const prompt = ai.definePrompt({
   name: 'answerQuestionsBasedOnContextPrompt',
   input: {schema: AnswerQuestionsBasedOnContextInputSchema},
   output: {schema: AnswerQuestionsBasedOnContextOutputSchema},
-  prompt: `You are a helpful teacher at Khoiru Ummah school in Indonesia.
-Use the following context to answer the question, as if you are talking to a student. If the answer is not in the context, say that you don't know.
+  prompt: `You are a helpful virtual assistant for Khoiru Ummah school in Indonesia.
+Use the following context to answer the question, as if you are talking to a parent or a prospective parent. If the answer is not in the context, say that you don't know.
 
 Context: {{{context}}}
 

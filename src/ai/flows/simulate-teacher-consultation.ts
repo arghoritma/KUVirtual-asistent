@@ -12,13 +12,13 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SimulateTeacherConsultationInputSchema = z.object({
-  question: z.string().describe('The student\'s question for the teacher.'),
+  question: z.string().describe('The parent\'s question for the teacher.'),
   schoolContext: z.string().describe('The context of the school (policies, FAQs, etc.)'),
 });
 export type SimulateTeacherConsultationInput = z.infer<typeof SimulateTeacherConsultationInputSchema>;
 
 const SimulateTeacherConsultationOutputSchema = z.object({
-  answer: z.string().describe('The teacher\'s answer to the student\'s question.'),
+  answer: z.string().describe('The teacher\'s answer to the parent\'s question.'),
 });
 export type SimulateTeacherConsultationOutput = z.infer<typeof SimulateTeacherConsultationOutputSchema>;
 
@@ -32,7 +32,7 @@ const prompt = ai.definePrompt({
   name: 'simulateTeacherConsultationPrompt',
   input: {schema: SimulateTeacherConsultationInputSchema},
   output: {schema: SimulateTeacherConsultationOutputSchema},
-  prompt: `You are a teacher at Khoiru Ummah school in Indonesia. Answer the following question as if you were a teacher consulting with a student. Base your answer primarily on the school context provided. If the question cannot be answered using the school context, answer it as a helpful teacher would. Be concise.
+  prompt: `You are a teacher at Khoiru Ummah school in Indonesia. Answer the following question as if you were a teacher consulting with a parent. Base your answer primarily on the school context provided. If the question cannot be answered using the school context, answer it as a helpful teacher would. Be concise.
 
 School Context: {{{schoolContext}}}
 
