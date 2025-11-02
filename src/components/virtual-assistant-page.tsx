@@ -3,7 +3,6 @@
 
 import { useState, useTransition, type ReactNode } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { KhoiruUmmahLogo } from '@/components/khoiru-ummah-logo';
 import { ChatInterface } from '@/components/chat-interface';
 import { sendMessage } from '@/app/actions';
@@ -27,7 +26,6 @@ const initialMessages: Message[] = [
 
 export function VirtualAssistantPage() {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [activeTab, setActiveTab] = useState<'info' | 'consultation'>('info');
   const [isResponding, startTransition] = useTransition();
   const { toast } = useToast();
 
@@ -38,16 +36,23 @@ export function VirtualAssistantPage() {
       content: question,
     };
 
+    // Reset messages to initial + new user question for a clean slate on new conversations
+    // If you want to keep history, you'd append instead of resetting.
+    // Let's keep the conversation going.
+    setMessages((prev) => [...prev, userMessage]);
+
     const assistantMessagePlaceholder: Message = {
       id: crypto.randomUUID(),
       role: 'assistant',
       content: <Loader2 className="h-5 w-5 animate-spin text-primary" />,
     };
+    
+    // Add placeholder immediately
+    setMessages((prev) => [...prev, assistantMessagePlaceholder]);
 
-    setMessages((prev) => [...prev, userMessage, assistantMessagePlaceholder]);
 
     startTransition(async () => {
-      const result = await sendMessage({ question, context: schoolContext, mode: activeTab });
+      const result = await sendMessage({ question, context: schoolContext });
 
       if (result.success) {
         setMessages((prev) =>
@@ -89,29 +94,11 @@ export function VirtualAssistantPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <Tabs value={activeTab} onValueChange={(value) => {
-                setActiveTab(value as 'info' | 'consultation');
-                setMessages(initialMessages);
-            }} className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="info">Informasi Umum</TabsTrigger>
-                <TabsTrigger value="consultation">Konsultasi Guru</TabsTrigger>
-              </TabsList>
-              <TabsContent value="info">
-                <ChatInterface
-                  messages={messages}
-                  onSendMessage={handleSendMessage}
-                  isResponding={isResponding}
-                />
-              </TabsContent>
-              <TabsContent value="consultation">
-                <ChatInterface
-                  messages={messages}
-                  onSendMessage={handleSendMessage}
-                  isResponding={isResponding}
-                />
-              </TabsContent>
-            </Tabs>
+            <ChatInterface
+              messages={messages}
+              onSendMessage={handleSendMessage}
+              isResponding={isResponding}
+            />
         </CardContent>
       </Card>
        <footer className="mt-4 text-center text-sm text-muted-foreground">
