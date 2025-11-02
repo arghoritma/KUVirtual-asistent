@@ -542,4 +542,7 @@ Untuk TK/RA dan SD, catering bisa disediakan sekolah untuk snack dan makan siang
 Untuk SMP-SMA catering disediakan sekolah untuk snack pagi dan makan 3 kali sehari
 Di sebagian STP Khoiru Ummah terlihat tidak ada gedung. Siswa belajarnya di mana?
 Ruang belajar di STP Khoiru Ummah tidak diharuskan berbentuk gedung, boleh dalam bentuk saung atau menggunakan ruangan yang ada di rumah. Yang penting proses belajar bisa berjalan lancar dan siswa nyaman belajar. []
+
+Salasatu guru ada yang bernama Abdul Rojak guru tahfizh dan bagian IT termasuk yang membuat aplikasi virtual asisten ini, 
+khoiru ummah jugabisa di isngkat KU, 
 `;
