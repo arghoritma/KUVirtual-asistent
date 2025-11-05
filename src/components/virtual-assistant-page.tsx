@@ -19,6 +19,7 @@ import {
   formatAIResponse,
   formatEducationalContent,
 } from "@/lib/content-formatter";
+import { safeRandomId } from "@/lib/uuid";
 
 export type Message = {
   id: string;
@@ -28,7 +29,7 @@ export type Message = {
 
 const initialMessages: Message[] = [
   {
-    id: crypto.randomUUID(),
+    id: safeRandomId(),
     role: "assistant",
     content: `**Assalamualaikum,** selamat datang di **Asisten Virtual Khoiru Ummah** 🎓
 
@@ -69,57 +70,101 @@ export function VirtualAssistantPage() {
   }, []);
 
   const handleSendMessage = async (question: string) => {
-    const userMessage: Message = {
-      id: crypto.randomUUID(),
-      role: "user",
-      content: question,
-    };
+    try {
+      const userMessage: Message = {
+        id: safeRandomId(),
+        role: "user",
+        content: question,
+      };
 
-    // Reset messages to initial + new user question for a clean slate on new conversations
-    // If you want to keep history, you'd append instead of resetting.
-    // Let's keep the conversation going.
-    setMessages((prev) => [...prev, userMessage]);
+      // Reset messages to initial + new user question for a clean slate on new conversations
+      // If you want to keep history, you'd append instead of resetting.
+      // Let's keep the conversation going.
+      setMessages((prev) => [...prev, userMessage]);
 
-    const assistantMessagePlaceholder: Message = {
-      id: crypto.randomUUID(),
-      role: "assistant",
-      content: <Loader2 className="h-5 w-5 animate-spin text-primary" />,
-    };
+      const assistantMessagePlaceholder: Message = {
+        id: safeRandomId(),
+        role: "assistant",
+        content: <Loader2 className="h-5 w-5 animate-spin text-primary" />,
+      };
 
-    // Add placeholder immediately
-    setMessages((prev) => [...prev, assistantMessagePlaceholder]);
+      // Add placeholder immediately
+      setMessages((prev) => [...prev, assistantMessagePlaceholder]);
 
-    startTransition(async () => {
-      const result = await sendMessage({ question, context: schoolContext });
+      startTransition(async () => {
+        try {
+          const result = await sendMessage({
+            question,
+            context: schoolContext,
+          });
 
-      if (result.success && result.answer) {
-        // Format and enhance AI response
-        const formattedAnswer = formatEducationalContent(
-          formatAIResponse(result.answer)
-        );
+          if (result.success && result.answer) {
+            // Format and enhance AI response
+            const formattedAnswer = formatEducationalContent(
+              formatAIResponse(result.answer)
+            );
 
-        setMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === assistantMessagePlaceholder.id
-              ? { ...msg, content: formattedAnswer }
-              : msg
-          )
-        );
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Terjadi Kesalahan",
-          description: result.error,
-        });
-        setMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === assistantMessagePlaceholder.id
-              ? { ...msg, content: `Kesalahan: ${result.error}` }
-              : msg
-          )
-        );
-      }
-    });
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === assistantMessagePlaceholder.id
+                  ? { ...msg, content: formattedAnswer }
+                  : msg
+              )
+            );
+          } else {
+            const errorMessage =
+              result.error || "Terjadi kesalahan yang tidak diketahui";
+
+            toast({
+              variant: "destructive",
+              title: "Terjadi Kesalahan",
+              description: errorMessage,
+            });
+
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === assistantMessagePlaceholder.id
+                  ? {
+                      ...msg,
+                      content:
+                        "⚠️ Maaf, saya sedang mengalami gangguan. Silakan coba lagi dalam beberapa saat.",
+                    }
+                  : msg
+              )
+            );
+          }
+        } catch (transitionError) {
+          console.error("Error in transition:", transitionError);
+
+          setMessages((prev) =>
+            prev.map((msg) =>
+              msg.id === assistantMessagePlaceholder.id
+                ? {
+                    ...msg,
+                    content:
+                      "⚠️ Terjadi kesalahan koneksi. Periksa koneksi internet Anda dan coba lagi.",
+                  }
+                : msg
+            )
+          );
+
+          toast({
+            variant: "destructive",
+            title: "Kesalahan Koneksi",
+            description:
+              "Tidak dapat terhubung ke server. Periksa koneksi internet Anda.",
+          });
+        }
+      });
+    } catch (error) {
+      console.error("Error in handleSendMessage:", error);
+
+      toast({
+        variant: "destructive",
+        title: "Kesalahan Sistem",
+        description: "Terjadi kesalahan sistem. Silakan muat ulang halaman.",
+      });
+    }
   };
 
   if (isMobile) {

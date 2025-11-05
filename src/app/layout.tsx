@@ -2,9 +2,13 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { PWAInstaller, PWAStatus } from "@/components/pwa-installer";
+import { ErrorBoundary } from "@/components/error-boundary";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "https://ku-assistant.vercel.app"
+  ),
   title: "Asisten Virtual Khoiru Ummah",
   description:
     "Asisten virtual bertenaga AI untuk sekolah Khoiru Ummah. Dapatkan bantuan instan untuk informasi sekolah dan konsultasi.",
@@ -153,10 +157,12 @@ export default function RootLayout({
         <meta name="msapplication-config" content="none" />
       </head>
       <body className={cn("font-body antialiased")}>
-        {children}
-        <Toaster />
-        <PWAInstaller />
-        <PWAStatus />
+        <ErrorBoundary>
+          {children}
+          <Toaster />
+          <PWAInstaller />
+          <PWAStatus />
+        </ErrorBoundary>
       </body>
     </html>
   );
