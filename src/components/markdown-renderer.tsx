@@ -1,16 +1,19 @@
-'use client';
+"use client";
 
-import React, { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import React, { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface MarkdownRendererProps {
   content: string | ReactNode;
   className?: string;
 }
 
-export function MarkdownRenderer({ content, className }: MarkdownRendererProps) {
+export function MarkdownRenderer({
+  content,
+  className,
+}: MarkdownRendererProps) {
   // If content is not a string (e.g., loading spinner), return as is
-  if (typeof content !== 'string') {
+  if (typeof content !== "string") {
     return <div className={className}>{content}</div>;
   }
 
@@ -19,17 +22,17 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
     if (!text) return text;
 
     // Split by newlines to handle different markdown elements
-    const lines = text.split('\n');
+    const lines = text.split("\n");
     const elements: ReactNode[] = [];
-    
+
     let currentParagraph: string[] = [];
     let isInCodeBlock = false;
     let codeBlockContent: string[] = [];
-    let codeBlockLanguage = '';
+    let codeBlockLanguage = "";
 
     const flushParagraph = () => {
       if (currentParagraph.length > 0) {
-        const paragraphText = currentParagraph.join('\n');
+        const paragraphText = currentParagraph.join("\n");
         elements.push(
           <p key={elements.length} className="mb-3 leading-relaxed">
             {parseInlineMarkdown(paragraphText)}
@@ -41,7 +44,7 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
 
     lines.forEach((line, index) => {
       // Handle code blocks
-      if (line.startsWith('```')) {
+      if (line.startsWith("```")) {
         if (isInCodeBlock) {
           // End of code block
           flushParagraph();
@@ -52,19 +55,23 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
                   {codeBlockLanguage}
                 </div>
               )}
-              <pre className={cn(
-                "bg-muted/30 overflow-x-auto border border-primary/10",
-                codeBlockLanguage ? "rounded-b-lg rounded-t-none" : "rounded-lg",
-                "p-4"
-              )}>
+              <pre
+                className={cn(
+                  "bg-muted/30 overflow-x-auto border border-primary/10",
+                  codeBlockLanguage
+                    ? "rounded-b-lg rounded-t-none"
+                    : "rounded-lg",
+                  "p-4"
+                )}
+              >
                 <code className="text-sm font-mono text-foreground">
-                  {codeBlockContent.join('\n')}
+                  {codeBlockContent.join("\n")}
                 </code>
               </pre>
             </div>
           );
           codeBlockContent = [];
-          codeBlockLanguage = '';
+          codeBlockLanguage = "";
           isInCodeBlock = false;
         } else {
           // Start of code block
@@ -81,22 +88,42 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Handle headers
-      if (line.startsWith('#')) {
+      if (line.startsWith("#")) {
         flushParagraph();
         const headerLevel = line.match(/^#+/)?.[0].length || 1;
-        const headerText = line.replace(/^#+\s/, '');
-        
-        const HeaderComponent = ({ children }: { children: React.ReactNode }) => {
+        const headerText = line.replace(/^#+\s/, "");
+
+        const HeaderComponent = ({
+          children,
+        }: {
+          children: React.ReactNode;
+        }) => {
           const baseClasses = "font-bold mb-3 mt-4";
           switch (headerLevel) {
             case 1:
-              return <h1 className={`${baseClasses} text-2xl text-primary`}>{children}</h1>;
+              return (
+                <h1 className={`${baseClasses} text-2xl text-primary`}>
+                  {children}
+                </h1>
+              );
             case 2:
-              return <h2 className={`${baseClasses} text-xl text-primary`}>{children}</h2>;
+              return (
+                <h2 className={`${baseClasses} text-xl text-primary`}>
+                  {children}
+                </h2>
+              );
             case 3:
-              return <h3 className={`${baseClasses} text-lg text-primary`}>{children}</h3>;
+              return (
+                <h3 className={`${baseClasses} text-lg text-primary`}>
+                  {children}
+                </h3>
+              );
             default:
-              return <h4 className={`${baseClasses} text-base text-primary`}>{children}</h4>;
+              return (
+                <h4 className={`${baseClasses} text-base text-primary`}>
+                  {children}
+                </h4>
+              );
           }
         };
 
@@ -112,14 +139,18 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       if (line.match(/^[\s]*[-*+]\s/) || line.match(/^[\s]*\d+\.\s/)) {
         flushParagraph();
         const isOrdered = line.match(/^[\s]*\d+\.\s/);
-        const listText = line.replace(/^[\s]*(?:[-*+]|\d+\.)\s/, '');
-        const indent = (line.match(/^[\s]*/)?.[0].length || 0);
-        
+        const listText = line.replace(/^[\s]*(?:[-*+]|\d+\.)\s/, "");
+        const indent = line.match(/^[\s]*/)?.[0].length || 0;
+
         elements.push(
-          <div key={elements.length} className="mb-2" style={{ marginLeft: `${indent * 1.5}rem` }}>
+          <div
+            key={elements.length}
+            className="mb-2"
+            style={{ marginLeft: `${indent * 1.5}rem` }}
+          >
             <div className="flex items-start gap-2">
               <span className="text-accent font-bold mt-0.5 text-sm">
-                {isOrdered ? '•' : '•'}
+                {isOrdered ? "•" : "•"}
               </span>
               <span className="flex-1">{parseInlineMarkdown(listText)}</span>
             </div>
@@ -129,11 +160,14 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Handle blockquotes
-      if (line.startsWith('>')) {
+      if (line.startsWith(">")) {
         flushParagraph();
-        const quoteText = line.replace(/^>\s?/, '');
+        const quoteText = line.replace(/^>\s?/, "");
         elements.push(
-          <blockquote key={elements.length} className="border-l-4 border-primary/30 bg-muted/30 pl-4 py-2 mb-3 italic">
+          <blockquote
+            key={elements.length}
+            className="border-l-4 border-primary/30 bg-muted/30 pl-4 py-2 mb-3 italic"
+          >
             {parseInlineMarkdown(quoteText)}
           </blockquote>
         );
@@ -141,17 +175,27 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Handle tables
-      if (line.includes('|') && line.trim().startsWith('|') && line.trim().endsWith('|')) {
+      if (
+        line.includes("|") &&
+        line.trim().startsWith("|") &&
+        line.trim().endsWith("|")
+      ) {
         flushParagraph();
         // Simple table row handling
-        const cells = line.split('|').filter(cell => cell.trim() !== '').map(cell => cell.trim());
-        
+        const cells = line
+          .split("|")
+          .filter((cell) => cell.trim() !== "")
+          .map((cell) => cell.trim());
+
         elements.push(
           <div key={elements.length} className="overflow-x-auto my-3">
             <table className="min-w-full border-collapse border border-primary/20">
               <tr>
                 {cells.map((cell, cellIndex) => (
-                  <td key={cellIndex} className="border border-primary/20 px-3 py-2 text-sm">
+                  <td
+                    key={cellIndex}
+                    className="border border-primary/20 px-3 py-2 text-sm"
+                  >
                     {parseInlineMarkdown(cell)}
                   </td>
                 ))}
@@ -172,7 +216,7 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Handle empty lines
-      if (line.trim() === '') {
+      if (line.trim() === "") {
         flushParagraph();
         return;
       }
@@ -193,17 +237,19 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
 
     // Handle emoji and special characters properly
     const processedText = text
-      .replace(/:\)/g, '😊')
-      .replace(/:\(/g, '😢')
-      .replace(/:D/g, '😄')
-      .replace(/;\)/g, '😉');
+      .replace(/:\)/g, "😊")
+      .replace(/:\(/g, "😢")
+      .replace(/:D/g, "😄")
+      .replace(/;\)/g, "😉");
 
     // Split text into parts while preserving markdown syntax
-    const parts = processedText.split(/(\*\*.*?\*\*|\*.*?\*|`.*?`|\[.*?\]\(.*?\)|~~.*?~~)/);
-    
+    const parts = processedText.split(
+      /(\*\*.*?\*\*|\*.*?\*|`.*?`|\[.*?\]\(.*?\)|~~.*?~~)/
+    );
+
     return parts.map((part, index) => {
       // Bold text **text**
-      if (part.startsWith('**') && part.endsWith('**')) {
+      if (part.startsWith("**") && part.endsWith("**")) {
         const boldText = part.slice(2, -2);
         return (
           <strong key={index} className="font-bold text-primary">
@@ -213,7 +259,11 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Italic text *text*
-      if (part.startsWith('*') && part.endsWith('*') && !part.startsWith('**')) {
+      if (
+        part.startsWith("*") &&
+        part.endsWith("*") &&
+        !part.startsWith("**")
+      ) {
         const italicText = part.slice(1, -1);
         return (
           <em key={index} className="italic text-primary/80">
@@ -223,10 +273,13 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Inline code `code`
-      if (part.startsWith('`') && part.endsWith('`')) {
+      if (part.startsWith("`") && part.endsWith("`")) {
         const codeText = part.slice(1, -1);
         return (
-          <code key={index} className="bg-muted px-2 py-1 rounded text-sm font-mono text-accent">
+          <code
+            key={index}
+            className="bg-muted px-2 py-1 rounded text-sm font-mono text-accent"
+          >
             {codeText}
           </code>
         );
@@ -250,7 +303,7 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
       }
 
       // Strikethrough ~~text~~
-      if (part.startsWith('~~') && part.endsWith('~~')) {
+      if (part.startsWith("~~") && part.endsWith("~~")) {
         const strikeText = part.slice(2, -2);
         return (
           <del key={index} className="line-through opacity-70">

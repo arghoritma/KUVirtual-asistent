@@ -15,7 +15,10 @@ import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Loader2 } from "lucide-react";
 import { schoolContext } from "@/app/school-context";
-import { formatAIResponse, formatEducationalContent } from "@/lib/content-formatter";
+import {
+  formatAIResponse,
+  formatEducationalContent,
+} from "@/lib/content-formatter";
 
 export type Message = {
   id: string;
@@ -94,7 +97,7 @@ export function VirtualAssistantPage() {
         const formattedAnswer = formatEducationalContent(
           formatAIResponse(result.answer)
         );
-        
+
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === assistantMessagePlaceholder.id

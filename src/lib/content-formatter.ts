@@ -55,13 +55,13 @@ export const detectContentType = (content: string): 'markdown' | 'plain' | 'code
   try {
     JSON.parse(content.trim());
     return 'json';
-  } catch {}
+  } catch { }
 
   // Check if it's primarily code (high ratio of programming symbols)
   const codePatterns = /[{}()[\];,<>=+\-*\/&|!%^~]/g;
   const codeMatches = content.match(codePatterns);
   const codeRatio = codeMatches ? codeMatches.length / content.length : 0;
-  
+
   if (codeRatio > 0.15) {
     return 'code';
   }
@@ -77,11 +77,11 @@ export const detectContentType = (content: string): 'markdown' | 'plain' | 'code
 // Format content based on type
 export const formatContentByType = (content: string, type?: string): string => {
   const detectedType = type || detectContentType(content);
-  
+
   switch (detectedType) {
     case 'markdown':
       return formatAIResponse(content);
-    
+
     case 'json':
       try {
         const parsed = JSON.parse(content);
@@ -89,14 +89,14 @@ export const formatContentByType = (content: string, type?: string): string => {
       } catch {
         return content;
       }
-    
+
     case 'code':
       // Wrap in code block if not already
       if (!content.includes('```')) {
         return '```\n' + content + '\n```';
       }
       return content;
-    
+
     default:
       return content;
   }

@@ -57,10 +57,7 @@ export function ChatMessage({ message }: Props) {
         )}
         <div className="text-inherit leading-relaxed">
           {isAssistant ? (
-            <MarkdownRenderer 
-              content={message.content}
-              className="text-sm"
-            />
+            <MarkdownRenderer content={message.content} className="text-sm" />
           ) : (
             <div className="whitespace-pre-wrap text-sm">{message.content}</div>
           )}
