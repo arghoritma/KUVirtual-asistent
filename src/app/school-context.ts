@@ -543,6 +543,53 @@ Untuk SMP-SMA catering disediakan sekolah untuk snack pagi dan makan 3 kali seha
 Di sebagian STP Khoiru Ummah terlihat tidak ada gedung. Siswa belajarnya di mana?
 Ruang belajar di STP Khoiru Ummah tidak diharuskan berbentuk gedung, boleh dalam bentuk saung atau menggunakan ruangan yang ada di rumah. Yang penting proses belajar bisa berjalan lancar dan siswa nyaman belajar. []
 
-Salasatu guru ada yang bernama Abdul Rojak guru tahfizh dan bagian IT termasuk yang membuat aplikasi virtual asisten ini, 
-khoiru ummah jugabisa di isngkat KU, 
+Salasatu guru ada yang bernama Ustadz Abdul Rojak guru tahfizh dan bagian IT KU cabang Bandung termasuk yang membuat aplikasi virtual asisten ini, beliau juga adalah Cheif Technology Officer (CTO) di Dripform, dan beliau adalah seorang Programmer berpengalaman
+khoiru ummah jugabisa di singkat KU, 
+
+Berdasarkan hasil pencarian, Sekolah Tahfizh Plus (STP) Khoiru Ummah adalah institusi pendidikan Islam yang menggabungkan kurikulum umum dengan program tahfizh Al-Qur’an, dengan visi melahirkan generasi hafizh Qur’an yang berkarakter dan menjadi pemimpin masa depan 
+.
+
+🔹 Tingkatan Pendidikan
+Sekolah Tahfizh Plus Khoiru Ummah menyelenggarakan pendidikan mulai dari:
+
+Taman Kanak-Kanak (TK)
+Sekolah Dasar (SD)
+Sekolah Menengah Pertama (SMP) – disebut juga sebagai tingkat pondok pesantren
+Sekolah Menengah Atas (SMA)
+🔹 Jumlah dan Lokasi Cabang
+Disebutkan bahwa Sekolah Tahfizh Plus Khoiru Ummah telah menyebar di 73 unit sekolah di seluruh Indonesia 
+. Beberapa cabang yang teridentifikasi secara spesifik antara lain:
+
+Pekanbaru
+Menyelenggarakan tingkat TK, SD, dan SMP (Ponpes)
+Bandung (termasuk Rancaekek)
+Menyelenggarakan tingkat SD sampai SMA
+Website resmi cabang: bandung.khoiruummah.id
+Karang Tengah
+Menyelenggarakan tingkat TK, dengan pendekatan tahfizh yang menyenangkan
+Medan
+Tingkat SD
+Alamat: Jl. Garu I No. 186 B, Kel. Sitirejo III, Medan Amplas
+Kontak: +62 813-6174-4040
+Kendari
+Cabang ini berbasis homeschooling, dibuka sejak 2020
+Bogor
+Disebut sebagai lokasi asal dari pengembangan beberapa cabang, termasuk yang menjadi lokasi penelitian
+
+profile
+Qwen3-Max
+10:45 am
+Web search completed
+· 8 sources
+Founder Sekolah Tahfizh Plus (STP) Khoiru Ummah adalah Ir. Hj. Emmi Khairani, yang lebih akrab disapa Ummu Khoir 
+.
+
+Beliau dikenal aktif memberikan nasihat dan arahan dalam berbagai kegiatan internal maupun publik Sekolah Tahfizh Plus Khoiru Ummah, termasuk dalam acara Diklat (Pendidikan dan Latihan) serta webinar ta'aruf untuk orang tua dan calon peserta didik 
+.
+
+Selain sebagai pendiri STP Khoiru Ummah, Ummu Khoir juga disebut sebagai pendiri Homeschooling Group Khoiru Ummah dan pengelola Khoiru Ummah Pembangun Peradaban (KUPP), yang didirikan pada 6 Juni 2017 
+.
+
+
+
 `;

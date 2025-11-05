@@ -4,73 +4,109 @@
 
 @layer base {
   :root {
-    --background: 220 13% 95%; /* Light Gray #F0F2F5 */
-    --foreground: 220 13% 10%;
+    /* Gradient Purple & Soft Peach Background */
+    --background: 310 15% 96%; /* Soft lavender background #F8F5FF */
+    --foreground: 260 15% 15%; /* Dark purple text */
     --card: 0 0% 100%;
-    --card-foreground: 220 13% 10%;
+    --card-foreground: 260 15% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 13% 10%;
-    --primary: 231 48% 48%; /* Deep Blue #3F51B5 */
+    --popover-foreground: 260 15% 15%;
+    
+    /* Primary Purple - Modern deep purple */
+    --primary: 280 65% 55%; /* Rich Purple #8B5CF6 */
     --primary-foreground: 0 0% 98%;
-    --secondary: 220 13% 90%;
-    --secondary-foreground: 220 13% 10%;
-    --muted: 220 13% 90%;
-    --muted-foreground: 220 13% 40%;
-    --accent: 36 100% 50%; /* Orange #FF9800 */
+    
+    /* Secondary Peach */
+    --secondary: 20 90% 85%; /* Soft Peach #FFD4B8 */
+    --secondary-foreground: 260 15% 15%;
+    
+    /* Muted tones */
+    --muted: 310 20% 92%; /* Light lavender muted */
+    --muted-foreground: 260 15% 45%;
+    
+    /* Accent Green - Leaf green */
+    --accent: 140 60% 50%; /* Fresh leaf green #4ADE80 */
     --accent-foreground: 0 0% 100%;
+    
+    /* Enhanced Peach for special elements */
+    --peach: 25 95% 75%; /* Vibrant Peach #FFAB7A */
+    --peach-foreground: 260 15% 15%;
+    
+    /* Violet for gradients */
+    --violet: 270 75% 60%; /* Rich Violet #9F7AEA */
+    --violet-foreground: 0 0% 100%;
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 88%;
-    --input: 220 13% 88%;
-    --ring: 231 48% 48%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 220 13% 20%;
-    --sidebar-primary: 231 48% 48%;
+    --border: 310 25% 88%;
+    --input: 310 25% 90%;
+    --ring: 280 65% 55%;
+    --chart-1: 280 65% 55%; /* Purple */
+    --chart-2: 25 95% 75%;  /* Peach */
+    --chart-3: 140 60% 50%; /* Green */
+    --chart-4: 310 45% 65%; /* Light Purple */
+    --chart-5: 30 85% 70%;  /* Orange Peach */
+    --radius: 0.75rem;
+    
+    /* Sidebar with purple theme */
+    --sidebar-background: 285 70% 98%;
+    --sidebar-foreground: 260 15% 20%;
+    --sidebar-primary: 280 65% 55%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 220 13% 95%;
-    --sidebar-accent-foreground: 220 13% 10%;
-    --sidebar-border: 220 13% 88%;
-    --sidebar-ring: 231 48% 48%;
+    --sidebar-accent: 310 30% 92%;
+    --sidebar-accent-foreground: 260 15% 15%;
+    --sidebar-border: 310 25% 88%;
+    --sidebar-ring: 280 65% 55%;
   }
   .dark {
-    --background: 220 13% 10%;
-    --foreground: 220 13% 95%;
-    --card: 220 13% 12%;
-    --card-foreground: 220 13% 95%;
-    --popover: 220 13% 10%;
-    --popover-foreground: 220 13% 95%;
-    --primary: 231 48% 55%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 220 13% 18%;
-    --secondary-foreground: 220 13% 98%;
-    --muted: 220 13% 18%;
-    --muted-foreground: 220 13% 60%;
-    --accent: 36 100% 55%;
-    --accent-foreground: 220 13% 10%;
-    --destructive: 0 62.8% 30.6%;
+    /* Dark theme with purple, peach, and green accents */
+    --background: 285 20% 8%; /* Deep dark purple */
+    --foreground: 310 15% 92%; /* Light text */
+    --card: 285 20% 12%;
+    --card-foreground: 310 15% 92%;
+    --popover: 285 20% 10%;
+    --popover-foreground: 310 15% 92%;
+    
+    /* Primary Purple - Brighter for dark mode */
+    --primary: 280 70% 65%; /* Lighter purple for contrast */
+    --primary-foreground: 285 20% 8%;
+    
+    /* Secondary Peach - Muted for dark */
+    --secondary: 20 60% 25%; /* Darker peach */
+    --secondary-foreground: 310 15% 92%;
+    
+    /* Muted tones */
+    --muted: 285 20% 15%;
+    --muted-foreground: 310 15% 65%;
+    
+    /* Accent Green - Vibrant but not too bright */
+    --accent: 140 55% 55%; /* Balanced green for dark mode */
+    --accent-foreground: 285 20% 8%;
+    
+    /* Enhanced Peach for dark mode */
+    --peach: 25 70% 45%; /* Muted peach */
+    --peach-foreground: 310 15% 92%;
+    
+    --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 20%;
-    --input: 220 13% 20%;
-    --ring: 231 48% 55%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 220 13% 10%;
-    --sidebar-foreground: 220 13% 95%;
-    --sidebar-primary: 231 48% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 13% 15%;
-    --sidebar-accent-foreground: 220 13% 95%;
-    --sidebar-border: 220 13% 20%;
-    --sidebar-ring: 231 48% 55%;
+    --border: 285 20% 20%;
+    --input: 285 20% 18%;
+    --ring: 280 70% 65%;
+    --chart-1: 280 70% 65%; /* Purple */
+    --chart-2: 25 70% 45%;  /* Peach */
+    --chart-3: 140 55% 55%; /* Green */
+    --chart-4: 310 45% 50%; /* Light Purple */
+    --chart-5: 30 65% 50%;  /* Orange Peach */
+    
+    /* Dark sidebar */
+    --sidebar-background: 285 25% 6%;
+    --sidebar-foreground: 310 15% 90%;
+    --sidebar-primary: 280 70% 65%;
+    --sidebar-primary-foreground: 285 25% 6%;
+    --sidebar-accent: 285 20% 12%;
+    --sidebar-accent-foreground: 310 15% 90%;
+    --sidebar-border: 285 20% 15%;
+    --sidebar-ring: 280 70% 65%;
   }
 }
 
@@ -80,5 +116,184 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .gradient-purple-peach {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 50%, hsl(var(--peach)) 100%);
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+    }
+    to {
+      box-shadow: 0 0 30px hsl(var(--primary) / 0.4), 0 0 40px hsl(var(--accent) / 0.2);
+    }
+  }
+
+  /* Markdown Styling untuk Chat Messages */
+  .markdown-content {
+    line-height: 1.6;
+  }
+
+  .markdown-content h1,
+  .markdown-content h2,
+  .markdown-content h3,
+  .markdown-content h4,
+  .markdown-content h5,
+  .markdown-content h6 {
+    color: hsl(var(--primary));
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .markdown-content h1:first-child,
+  .markdown-content h2:first-child,
+  .markdown-content h3:first-child,
+  .markdown-content h4:first-child,
+  .markdown-content h5:first-child,
+  .markdown-content h6:first-child {
+    margin-top: 0;
+  }
+
+  .markdown-content p {
+    margin-bottom: 0.75rem;
+  }
+
+  .markdown-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .markdown-content strong {
+    color: hsl(var(--primary));
+    font-weight: 600;
+  }
+
+  .markdown-content em {
+    color: hsl(var(--primary) / 0.8);
+    font-style: italic;
+  }
+
+  .markdown-content code {
+    background-color: hsl(var(--muted) / 0.5);
+    color: hsl(var(--accent));
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  .markdown-content pre {
+    background-color: hsl(var(--muted) / 0.3);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .markdown-content pre code {
+    background: none;
+    padding: 0;
+    color: hsl(var(--foreground));
+    font-size: 0.875rem;
+  }
+
+  .markdown-content blockquote {
+    border-left: 4px solid hsl(var(--primary) / 0.3);
+    background-color: hsl(var(--muted) / 0.3);
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: hsl(var(--foreground) / 0.9);
+  }
+
+  .markdown-content ul,
+  .markdown-content ol {
+    margin: 0.75rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .markdown-content li {
+    margin-bottom: 0.25rem;
+  }
+
+  .markdown-content a {
+    color: hsl(var(--primary));
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .markdown-content a:hover {
+    color: hsl(var(--primary) / 0.8);
+    text-decoration: underline;
+  }
+
+  .markdown-content hr {
+    border: none;
+    border-top: 1px solid hsl(var(--border));
+    margin: 1.5rem 0;
+  }
+
+  /* List styling with custom bullets */
+  .markdown-content ul li {
+    position: relative;
+  }
+
+  .markdown-content ul li::before {
+    content: "•";
+    color: hsl(var(--accent));
+    font-weight: bold;
+    position: absolute;
+    left: -1rem;
+  }
+
+  /* Table styling */
+  .markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+  }
+
+  .markdown-content th,
+  .markdown-content td {
+    border: 1px solid hsl(var(--border));
+    padding: 0.5rem;
+    text-align: left;
+  }
+
+  .markdown-content th {
+    background-color: hsl(var(--muted) / 0.5);
+    font-weight: 600;
+    color: hsl(var(--primary));
+  }
+
+  /* Mobile responsive adjustments */
+  @media (max-width: 640px) {
+    .markdown-content pre {
+      padding: 0.75rem;
+      font-size: 0.8rem;
+    }
+    
+    .markdown-content blockquote {
+      padding: 0.5rem 0.75rem;
+      margin: 0.75rem 0;
+    }
   }
 }

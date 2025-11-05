@@ -1,5 +1,10 @@
-import { VirtualAssistantPage } from '@/components/virtual-assistant-page';
+import { VirtualAssistantPage } from "@/components/virtual-assistant-page";
+import { Suspense } from "react";
 
 export default function Home() {
-  return <VirtualAssistantPage />;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <VirtualAssistantPage />
+    </Suspense>
+  );
 }

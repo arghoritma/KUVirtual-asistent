@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asisten KU - Offline</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "PT Sans", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #f8f5ff 0%,
+          #e0e7ff 50%,
+          #f3e8ff 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4c1d95;
+      }
+
+      .offline-container {
+        text-align: center;
+        max-width: 400px;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 1rem;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1rem;
+        background: linear-gradient(135deg, #8b5cf6, #a855f7, #9333ea);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+      }
+
+      .title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #8b5cf6, #9333ea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+      }
+
+      .offline-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .retry-btn {
+        background: linear-gradient(135deg, #8b5cf6, #a855f7);
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 1rem;
+      }
+
+      .retry-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.3);
+      }
+
+      .features {
+        margin-top: 2rem;
+        text-align: left;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        margin: 0.5rem 0;
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      .feature-icon {
+        color: #10b981;
+        margin-right: 0.5rem;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="offline-container">
+      <div class="offline-icon pulse">📴</div>
+
+      <div class="logo">🎓</div>
+
+      <h1 class="title">Asisten KU Offline</h1>
+      <p class="subtitle">
+        Anda sedang offline. Beberapa fitur mungkin terbatas, tetapi Anda masih
+        dapat mengakses konten yang telah di-cache.
+      </p>
+
+      <button class="retry-btn" onclick="window.location.reload()">
+        🔄 Coba Lagi
+      </button>
+
+      <div class="features">
+        <div class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span>Interface tetap responsif</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span>Konten yang di-cache tersedia</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⏳</span>
+          <span>Fitur AI memerlukan koneksi internet</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Auto-retry when back online
+      window.addEventListener("online", function () {
+        setTimeout(() => {
+          window.location.reload();
+        }, 1000);
+      });
+
+      // Update UI based on connection status
+      function updateConnectionStatus() {
+        const isOnline = navigator.onLine;
+        const retryBtn = document.querySelector(".retry-btn");
+
+        if (isOnline) {
+          retryBtn.innerHTML = "🌐 Kembali Online - Refresh";
+          retryBtn.style.background =
+            "linear-gradient(135deg, #10B981, #059669)";
+        } else {
+          retryBtn.innerHTML = "📴 Masih Offline - Coba Lagi";
+        }
+      }
+
+      // Check connection status on load
+      updateConnectionStatus();
+
+      // Listen for connection changes
+      window.addEventListener("online", updateConnectionStatus);
+      window.addEventListener("offline", updateConnectionStatus);
+    </script>
+  </body>
+</html>
